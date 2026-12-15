@@ -1,30 +1,18 @@
 import os
 
-LINE = (
-    "Sorry, 8:54 I went out to water one plant, the door clicked shut, "
-    "phone inside, and it watched me miss your call."
+TEXT = (
+    "At 8:59 my toddler hid my phone in the rice cooker, "
+    "then charged me three grapes and a sticker for its release."
 )
 
 
-def write_to(out_dir):
-    os.makedirs(out_dir, exist_ok=True)
-    path = os.path.join(out_dir, "entry.txt")
-    with open(path, "w", encoding="utf-8", newline="\n") as f:
-        f.write(LINE.strip())
-    return path
-
-
 def main():
-    assert 1 <= len(LINE) <= 120, len(LINE)
-    assert "\n" not in LINE
-    env_dir = os.environ.get("MAKEFUN_OUTPUT_DIR")
-    if env_dir:
-        write_to(env_dir)
-        return
-    try:
-        write_to("/output")
-    except OSError:
-        write_to(os.path.join(".", "output"))
+    assert 1 <= len(TEXT) <= 120, "entry outside the 1-120 character gate"
+    assert "\n" not in TEXT and "  " not in TEXT, "entry must stay one clean line"
+    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+    os.makedirs(out_dir, exist_ok=True)
+    with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as f:
+        f.write(TEXT)
 
 
 if __name__ == "__main__":
