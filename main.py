@@ -1,10 +1,10 @@
 import os
 
-TEXT = "My watch logged my 8:58 panic as a workout, closed all three rings, then muted my phone to celebrate."
+TEXT = "I joined a different team's 9:00 standup, got assigned two tickets, and finished one before noticing."
 
 
 def main():
-    assert 1 <= len(TEXT) <= 120, "entry outside the 1-120 character gate"
+    assert 1 <= len(TEXT) <= 120
     assert "\n" not in TEXT and "  " not in TEXT
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
