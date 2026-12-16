@@ -1,23 +1,15 @@
-#!/usr/bin/env python3
-"""Missed the 9 AM call: one-line excuse, round 7."""
-
 import os
 
-ENTRY = (
-    "At 8:59 the train doors closed on my scarf; the conductor freed it "
-    "first, and it arrived one stop ahead of me."
-)
+TEXT = "At 8:56 a film crew closed my street, handed me a script page, and kept me as an extra until the 9:04 take ended."
 
 
-def main() -> None:
-    if not 1 <= len(ENTRY) <= 120:
-        raise ValueError(f"entry length {len(ENTRY)} outside gate 1-120")
-    if "\n" in ENTRY or "  " in ENTRY:
-        raise ValueError("entry must be one line with single spaces")
+def main():
+    assert 1 <= len(TEXT) <= 120
+    assert "\n" not in TEXT and "  " not in TEXT
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
-    with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as fh:
-        fh.write(ENTRY)
+    with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as f:
+        f.write(TEXT)
 
 
 if __name__ == "__main__":
